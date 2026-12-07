@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title "Livre : " ~ livre.title %}
+
+{% block body %}
+    <div class="container">
+        <h1>{{ livre.title }}</h1>
+        <p>
+            {{ livre.summary|nl2br }}
+        </p>
+
+        {% if livre.coverImage %}
+            <img src="{{ livre.coverImage }}" alt="Couverture de {{ livre.title }}">
+        {% else %}
+            <p>Aucune image disponible.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}
