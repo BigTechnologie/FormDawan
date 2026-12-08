@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use App\Entity\Livre;
+use App\Form\LivreType;
+use App\Repository\LivreRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+#[Route('/livre', name: 'admin.livre.')]
+final class LivreController extends AbstractController
+{
+    #[Route(name: 'index')]
+    public function index(LivreRepository $repository, Request $request): Response
+    {
+        //dd($request);
+        $livres = $repository->findAll();
+        //dd($livres);
+        //$livres = $repository->findByTitle('Le Mystère de Paris');
+        //dd($livres);  
+
+        return $this->render('admin/livre/index.html.twig', [
+            'livres' => $livres,
+        ]);
+    }
+
+    #[Route('/livre/{slug}-{id}', name: 'show', requirements: ['id' => '\d+', 'slug' => '[A-Za-z0-9-]+'])]
+    public function show(LivreRepository $repository, string $slug, int $id): Response
+    {
+         $livre = $repository->find($id);
+         //dd($livre);
+         if(!$livre) {
+            throw $this->createNotFoundException("Le livre avec l'id {$id} n'existe pas.");
+         }
+         if($livre->getSlug() !== $slug) {
+            return $this->redirectToRoute('admin.livre.show', ['slug' => $livre->getSlug(), 'id' => $livre->getId()]);
+         }
+
+        return $this->render('admin/livre/show.html.twig', [
+            'livre' => $livre,
+        ]);
+    }
+
+    #[Route('/livre/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
+    public function edit(Livre $livre, Request $request, EntityManagerInterface $em): Response
+    {
+        //dd($livre);
+        $form = $this->createForm(LivreType::class, $livre);
+        $form->handleRequest($request);
+        if($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            $this->addFlash('success', 'Le livre a bien été modifié');
+            return $this->redirectToRoute('admin.livre.index');
+        }
+
+        return $this->render('admin/livre/form.html.twig', [
+            'livre' => $livre,
+            'form' => $form
+        ]);
+    }
+
+    #[Route('/livre/create', name: 'create')]
+    public function create(Request $request, EntityManagerInterface $em)
+    {
+        $livre = new Livre();
+        $form = $this->createForm(LivreType::class, $livre);
+        $form->handleRequest($request);
+
+        if($form->isSubmitted() && $form->isValid()) {
+            $em->persist($livre);
+            $em->flush();
+
+            $this->addFlash('success', 'Le livre a bien été créé');
+            return $this->redirectToRoute('admin.livre.index');
+        }
+
+        return $this->render('admin/livre/form.html.twig', [
+            'form' => $form,
+            'livre' => $livre
+        ]);
+    }
+
+    #[Route('/livre/{id}/delete', name: 'delete', methods: ['DELETE'])]
+    public function remove(Livre $livre, EntityManagerInterface $em)
+    {
+        $em->remove($livre);
+        $em->flush();
+        $this->addFlash('success', 'Le livre a bien été supprimé');
+        return $this->redirectToRoute('admin.livre.index');
+    }
+}

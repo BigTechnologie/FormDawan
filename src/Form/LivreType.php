@@ -5,7 +5,7 @@ namespace App\Form;
 use App\Entity\Livre;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+//use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -63,9 +63,11 @@ class LivreType extends AbstractType
                 'required' => false,
                 'empty_data' => ''
             ])
+            /*
             ->add('save', SubmitType::class, [
                 'label' => 'Envoyer'
             ])
+            */
         ;
     }
 

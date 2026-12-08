@@ -27,7 +27,7 @@
                                 <small> {{ livre.createdAt|date("d-m-Y") }} </small>
                             </p>
                             <a
-                                href="{{ path('livre.show', {id: livre.id, slug: livre.slug|lower|replace({'\'': '-', ' ': '-'})}) }}"
+                                href="{{ path('admin.livre.show', {id: livre.id, slug: livre.slug|lower|replace({'\'': '-', ' ': '-'})}) }}"
                                 class="btn btn-outline-primary mat-auto"
                             >Lire la description</a>
                         </div>

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-1">
+            {% if livre.id %}
+                Modifier un livre
+            {% else %}
+                Ajouter un livre
+            {% endif %}
+        </h1>
+
+        <p class="text-muted mb-0">
+            {% if livre.id %}
+                Modification de {{ livre.title }}
+            {% else %}
+                Création d'un nouveau livre
+            {% endif %}
+        </p>
+        <a href="{{ path('admin.livre.index') }}" class="btn btn-outline-secondary mt-3">
+            Retour à la liste
+        </a>
+    </div>
+
+    <div class="card p-3">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-dark mt-3">Enregister</button>
+        <a href="{{ path('admin.livre.index') }}" class="btn btn-outline-secondary mt-3">
+            Retour à la liste
+        </a>
+        {{ form_end(form) }}
+    </div>
+
+{% endblock %}
