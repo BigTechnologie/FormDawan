@@ -11,17 +11,21 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/livre', name: 'admin.livre.')]
+#[Route('/admin', name: 'admin.livre.')]
 final class LivreController extends AbstractController
 {
     #[Route(name: 'index')]
     public function index(LivreRepository $repository, Request $request): Response
     {
         //dd($request);
-        $livres = $repository->findAll();
+        //$livres = $repository->findAll();
+        //$livres = $repository->findRelatedBooksAndCategory();
         //dd($livres);
         //$livres = $repository->findByTitle('Le Mystère de Paris');
         //dd($livres);  
+
+        $page = $request->query->getInt('page', 1);
+        $livres = $repository->paginatelivres($page);
 
         return $this->render('admin/livre/index.html.twig', [
             'livres' => $livres,

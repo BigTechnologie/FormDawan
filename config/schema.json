@@ -4215,6 +4215,132 @@
                     "scoped_clients": []
                 }
             },
+            "knp_paginator": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "default_options": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "sort_field_name": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "sort"
+                            },
+                            "sort_direction_name": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "direction"
+                            },
+                            "filter_field_name": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "filterField"
+                            },
+                            "filter_value_name": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "filterValue"
+                            },
+                            "page_name": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "page"
+                            },
+                            "distinct": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "wrap_queries": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false
+                            },
+                            "page_out_of_range": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "ignore"
+                            },
+                            "default_limit": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": 10
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "sort_field_name": "sort",
+                            "sort_direction_name": "direction",
+                            "filter_field_name": "filterField",
+                            "filter_value_name": "filterValue",
+                            "page_name": "page",
+                            "distinct": true,
+                            "wrap_queries": false,
+                            "page_out_of_range": "ignore",
+                            "default_limit": 10
+                        }
+                    },
+                    "template": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "pagination": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "@KnpPaginator/Pagination/sliding.html.twig"
+                            },
+                            "rel_links": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "@KnpPaginator/Pagination/rel_links.html.twig"
+                            },
+                            "filtration": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "@KnpPaginator/Pagination/filtration.html.twig"
+                            },
+                            "sortable": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "@KnpPaginator/Pagination/sortable_link.html.twig"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "pagination": "@KnpPaginator/Pagination/sliding.html.twig",
+                            "rel_links": "@KnpPaginator/Pagination/rel_links.html.twig",
+                            "filtration": "@KnpPaginator/Pagination/filtration.html.twig",
+                            "sortable": "@KnpPaginator/Pagination/sortable_link.html.twig"
+                        }
+                    },
+                    "page_range": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": 5
+                    },
+                    "page_limit": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "convert_exception": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    },
+                    "remove_first_page_param": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    }
+                },
+                "additionalProperties": false,
+                "default": {
+                    "default_options": {
+                        "sort_field_name": "sort",
+                        "sort_direction_name": "direction",
+                        "filter_field_name": "filterField",
+                        "filter_value_name": "filterValue",
+                        "page_name": "page",
+                        "distinct": true,
+                        "wrap_queries": false,
+                        "page_out_of_range": "ignore",
+                        "default_limit": 10
+                    },
+                    "template": {
+                        "pagination": "@KnpPaginator/Pagination/sliding.html.twig",
+                        "rel_links": "@KnpPaginator/Pagination/rel_links.html.twig",
+                        "filtration": "@KnpPaginator/Pagination/filtration.html.twig",
+                        "sortable": "@KnpPaginator/Pagination/sortable_link.html.twig"
+                    },
+                    "page_range": 5,
+                    "page_limit": null,
+                    "convert_exception": false,
+                    "remove_first_page_param": false
+                }
+            },
             "mailer": {
                 "anyOf": [
                     {
@@ -11172,6 +11298,9 @@
         "http_client": {
             "$ref": "#/$defs/nodes/http_client"
         },
+        "knp_paginator": {
+            "$ref": "#/$defs/nodes/knp_paginator"
+        },
         "mailer": {
             "$ref": "#/$defs/nodes/mailer"
         },
@@ -11251,6 +11380,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "knp_paginator": {
+                    "$ref": "#/$defs/nodes/knp_paginator"
+                },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
                 },
@@ -11338,6 +11470,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "knp_paginator": {
+                    "$ref": "#/$defs/nodes/knp_paginator"
+                },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
                 },
@@ -11422,6 +11557,9 @@
                 },
                 "http_client": {
                     "$ref": "#/$defs/nodes/http_client"
+                },
+                "knp_paginator": {
+                    "$ref": "#/$defs/nodes/knp_paginator"
                 },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"

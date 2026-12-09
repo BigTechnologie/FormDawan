@@ -5,8 +5,11 @@ namespace App\Entity;
 use App\Repository\LivreRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: LivreRepository::class)]
+#[UniqueEntity('title', message: 'Le titre doit être unique')]
 class Livre
 {
     #[ORM\Id]
@@ -15,6 +18,15 @@ class Livre
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(
+        message:'Le titre est obligatoire.'
+    )]
+    #[Assert\Length(
+        min: 4,
+        max: 255,
+        minMessage:'Le titre doit composé au moins {{ limit }} caractères.',
+        maxMessage: 'Le titre doit pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $title = '';
 
     #[ORM\Column(length: 255)]
@@ -49,6 +61,9 @@ class Livre
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $coverImage = '';
+
+    #[ORM\ManyToOne(inversedBy: 'livres')]
+    private ?Category $category = null;
 
     public function getId(): ?int
     {
@@ -195,6 +210,18 @@ class Livre
     public function setCoverImage(?string $coverImage): static
     {
         $this->coverImage = $coverImage;
+
+        return $this;
+    }
+
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): static
+    {
+        $this->category = $category;
 
         return $this;
     }

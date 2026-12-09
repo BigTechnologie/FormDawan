@@ -5,15 +5,39 @@ namespace App\Repository;
 use App\Entity\Livre;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Knp\Component\Pager\Pagination\PaginationInterface;
+use Knp\Component\Pager\PaginatorInterface;
 
 /**
  * @extends ServiceEntityRepository<Livre>
  */
 class LivreRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(ManagerRegistry $registry, private PaginatorInterface $paginator)
     {
         parent::__construct($registry, Livre::class);
+    }
+
+    public function paginatelivres(int $page): PaginationInterface
+    {
+        return $this->paginator->paginate(
+            $this->createQueryBuilder('l')->leftJoin('l.category', 'c'),
+            $page,
+            4,
+            options: [
+                'distinct' => true,
+                'sortFieldAllowList' => ['l.id', 'l.title']
+            ]
+        );
+    }
+
+    public function findRelatedBooksAndCategory(): array
+    {
+        return $this->createQueryBuilder('l')
+        ->leftJoin('l.category', 'c')
+        ->addSelect('c')
+        ->getQuery()
+        ->getResult();
     }
 
     // Rechercher tous les livres dont le titre contient un mot ou une partie du mot

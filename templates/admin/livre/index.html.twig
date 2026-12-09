@@ -14,7 +14,8 @@
         <thead>
             <tr>
                 <th>Titre</th>
-                <th>Actions</th>
+                <th>Catégorie</th>
+                <th style="width: 200px">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -25,6 +26,7 @@
                             href="{{ path('admin.livre.show', {id: livre.id, slug: livre.slug|lower|replace({'\'': '-', ' ': '-'})}) }}"
                         > {{ livre.title }} </a>
                     </td>
+                    <td> {{ livre.category.name | default('') }} </td>
                     <td>
                         <div class="d-flex gap-2">
                             <a class="btn btn-primary btn-sm" href="{{ path('admin.livre.edit', {id: livre.id}) }}">Editer</a>

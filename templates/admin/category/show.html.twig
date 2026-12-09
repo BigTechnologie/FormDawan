@@ -1,0 +1,80 @@
+{% extends 'admin/admin.html.twig' %}
+
+{% block title %}
+    {{ category.name }}
+{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h1>{{ category.name }}</h1>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Id</th>
+            <td>{{ category.id }}</td>
+        </tr>
+
+        <tr>
+            <th>Nom</th>
+            <td>{{ category.name }}</td>
+        </tr>
+
+        <tr>
+            <th>Slug</th>
+            <td>{{ category.slug }}</td>
+        </tr>
+
+        <tr>
+            <th>Créé le</th>
+            <td>{{ category.createdAt ? category.createdAt|date('d/m/Y H:i') }}</td>
+        </tr>
+
+        <tr>
+            <th>Modifié le</th>
+            <td>{{ category.updatedAt ? category.updatedAt|date('d/m/Y H:i') }}</td>
+        </tr>
+
+    </table>
+
+    <h2 class="mt-5">Livres de cette catégorie</h2>
+
+    {% if category.livres|length > 0 %}
+
+        <ul class="list-group mt-3">
+
+            {% for livre in category.livres %}
+
+                <li class="list-group-item">
+                    <a
+                        class="text-decoration-none fw-semibold text-dark"
+                        href="{{ path('admin.livre.show', {
+                            id: livre.id,
+                            slug: livre.slug
+                        }) }}"
+                    >
+                        {{ livre.title }}
+                    </a>
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% else %}
+
+        <p>Aucun livre dans cette catégorie.</p>
+
+    {% endif %}
+
+    <a
+        href="{{ path('admin.category.index') }}"
+        class="btn btn-secondary mt-3">
+        Retour
+    </a>
+
+</div>
+
+{% endblock %}
