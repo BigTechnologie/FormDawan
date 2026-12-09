@@ -26,7 +26,7 @@ class LivreType extends AbstractType
         $builder
             ->add('title', TextType::class, [
                 'empty_data' => '',
-                'required' => true,
+                'required' => false,
                 'label' => 'Titre',
                 'help' => 'Le nombre de caractère maximum 255.',
                 'attr' => [

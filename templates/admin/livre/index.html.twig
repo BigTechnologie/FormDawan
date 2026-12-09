@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/admin.html.twig' %}
 
 {% block title "NOS LIVRES" %}
 
@@ -13,7 +13,8 @@
     <table class="table">
         <thead>
             <tr>
-                <th>Titre</th>
+                <th>{{ knp_pagination_sortable(livres, 'ID', 'l.id') }}</th>
+                <th>{{ knp_pagination_sortable(livres, 'Titre', 'l.title') }}</th>
                 <th>Catégorie</th>
                 <th style="width: 200px">Actions</th>
             </tr>
@@ -21,12 +22,13 @@
         <tbody>
             {% for livre in livres %}
                 <tr>
+                    <td>{{ livre.id }}</td>
                     <td>
                         <a
                             href="{{ path('admin.livre.show', {id: livre.id, slug: livre.slug|lower|replace({'\'': '-', ' ': '-'})}) }}"
                         > {{ livre.title }} </a>
                     </td>
-                    <td> {{ livre.category.name | default('') }} </td>
+                    <td> {{ livre.category.name|default('') }} </td>
                     <td>
                         <div class="d-flex gap-2">
                             <a class="btn btn-primary btn-sm" href="{{ path('admin.livre.edit', {id: livre.id}) }}">Editer</a>
@@ -40,4 +42,5 @@
             {% endfor %}
         </tbody>
     </table>
+    {{ knp_pagination_render(livres) }}
 {% endblock %}
