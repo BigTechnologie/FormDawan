@@ -27,7 +27,7 @@ class LivreRepository extends ServiceEntityRepository
             options: [
                 'distinct' => true,
                 'sortFieldAllowList' => ['l.id', 'l.title']
-            ]
+            ],
         );
     }
 

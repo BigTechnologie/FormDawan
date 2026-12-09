@@ -5,13 +5,16 @@ namespace App\Controller\Admin;
 use App\Entity\Livre;
 use App\Form\LivreType;
 use App\Repository\LivreRepository;
+use App\Security\Voter\LivreVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin', name: 'admin.livre.')]
+//#[IsGranted('ROLE_ADMIN')]
 final class LivreController extends AbstractController
 {
     #[Route(name: 'index')]
@@ -50,6 +53,7 @@ final class LivreController extends AbstractController
     }
 
     #[Route('/livre/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
+    #[IsGranted(LivreVoter::EDIT, subject: 'livre', message: "Accès refusé", statusCode: 404)]
     public function edit(Livre $livre, Request $request, EntityManagerInterface $em): Response
     {
         //dd($livre);

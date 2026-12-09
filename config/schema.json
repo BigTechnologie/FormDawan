@@ -10167,6 +10167,22 @@
                 },
                 "additionalProperties": false
             },
+            "symfonycasts_verify_email": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "lifetime": {
+                        "$ref": "#/$defs/types/integer",
+                        "default": 3600,
+                        "description": "The length of time in seconds that a signed URI is valid for after it is created."
+                    },
+                    "sign_without_host": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Sign the path only, so that the signature does not cover the scheme and host."
+                    }
+                },
+                "additionalProperties": false
+            },
             "translation": {
                 "anyOf": [
                     {
@@ -11331,6 +11347,9 @@
         "stimulus": {
             "$ref": "#/$defs/nodes/stimulus"
         },
+        "symfonycasts_verify_email": {
+            "$ref": "#/$defs/nodes/symfonycasts_verify_email"
+        },
         "translation": {
             "$ref": "#/$defs/nodes/translation"
         },
@@ -11417,6 +11436,9 @@
                 "services": true,
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
+                },
+                "symfonycasts_verify_email": {
+                    "$ref": "#/$defs/nodes/symfonycasts_verify_email"
                 },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
@@ -11505,6 +11527,9 @@
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
                 },
+                "symfonycasts_verify_email": {
+                    "$ref": "#/$defs/nodes/symfonycasts_verify_email"
+                },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
                 },
@@ -11590,6 +11615,9 @@
                 },
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
+                },
+                "symfonycasts_verify_email": {
+                    "$ref": "#/$defs/nodes/symfonycasts_verify_email"
                 },
                 "translation": {
                     "$ref": "#/$defs/nodes/translation"
