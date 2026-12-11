@@ -3,32 +3,39 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Livre;
+use App\Entity\User;
 use App\Form\LivreType;
 use App\Repository\LivreRepository;
+use App\Security\Voter\GenericVoter;
 use App\Security\Voter\LivreVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+//use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin', name: 'admin.livre.')]
 //#[IsGranted('ROLE_ADMIN')]
 final class LivreController extends AbstractController
 {
     #[Route(name: 'index')]
-    public function index(LivreRepository $repository, Request $request): Response
+    public function index(LivreRepository $repository, Request $request, Security $security): Response
     {
-        //dd($request);
-        //$livres = $repository->findAll();
-        //$livres = $repository->findRelatedBooksAndCategory();
-        //dd($livres);
-        //$livres = $repository->findByTitle('Le Mystère de Paris');
-        //dd($livres);  
+        $user = $security->getUser() ;
+        if(!$user instanceof User) {
+            return $this->redirectToRoute('app_login');
+        }
 
         $page = $request->query->getInt('page', 1);
-        $livres = $repository->paginatelivres($page);
+
+        $userId = $user->getId();
+
+        $canListAll = $security->isGranted(GenericVoter::LIST_ALL);
+
+        $livres = $repository->paginatelivres($page, $canListAll ? null : $userId);
 
         return $this->render('admin/livre/index.html.twig', [
             'livres' => $livres,
@@ -53,9 +60,17 @@ final class LivreController extends AbstractController
     }
 
     #[Route('/livre/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
-    #[IsGranted(LivreVoter::EDIT, subject: 'livre', message: "Accès refusé", statusCode: 404)]
+    //#[IsGranted(LivreVoter::EDIT, subject: 'livre', message: "Accès refusé", statusCode: 404)]
     public function edit(Livre $livre, Request $request, EntityManagerInterface $em): Response
     {
+        try {
+            $this->denyAccessUnlessGranted(GenericVoter::EDIT, $livre);
+        } catch (AccessDeniedException $e) {
+            $this->addFlash('danger', "Vous n'avez pas la paermission de modifier ce livre.");
+
+            return $this->redirectToRoute('home');
+        }
+
         //dd($livre);
         $form = $this->createForm(LivreType::class, $livre);
         $form->handleRequest($request);

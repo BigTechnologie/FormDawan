@@ -18,17 +18,34 @@ class LivreRepository extends ServiceEntityRepository
         parent::__construct($registry, Livre::class);
     }
 
-    public function paginatelivres(int $page): PaginationInterface
+    public function paginatelivres(int $page, ?int $userId): PaginationInterface
     {
+        $builder = $this->createQueryBuilder('l')->leftJoin('l.category', 'c')->select('l', 'c');
+
+        if($userId) {
+            $builder = $builder->andWhere('l.user = :user')
+                ->setParameter('user', $userId);
+        }
+
         return $this->paginator->paginate(
-            $this->createQueryBuilder('l')->leftJoin('l.category', 'c'),
+            $builder,
             $page,
-            4,
+            5,
             options: [
                 'distinct' => true,
                 'sortFieldAllowList' => ['l.id', 'l.title']
             ],
         );
+
+        // return $this->paginator->paginate(
+        //     $this->createQueryBuilder('l')->leftJoin('l.category', 'c'),
+        //     $page,
+        //     4,
+        //     options: [
+        //         'distinct' => true,
+        //         'sortFieldAllowList' => ['l.id', 'l.title']
+        //     ],
+        // );
     }
 
     public function findRelatedBooksAndCategory(): array

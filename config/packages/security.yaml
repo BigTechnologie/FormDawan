@@ -1,5 +1,9 @@
 # yaml-language-server: $schema=../schema.json
+# config/packages/security.yaml
 security:
+    access_decision_manager:
+        strategy: affirmative
+        allow_if_all_abstain: false
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"

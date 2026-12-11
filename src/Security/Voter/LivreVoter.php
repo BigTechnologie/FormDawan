@@ -45,7 +45,7 @@ final class LivreVoter extends Voter
             case self::LIST:
             case self::VIEW:
             case self::CREATE:
-            case self::LIST_ALL:
+            //case self::LIST_ALL:
                     return true;
         }
 

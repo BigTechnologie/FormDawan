@@ -6,6 +6,7 @@ use App\Entity\Category;
 use App\Entity\Livre;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -39,6 +40,7 @@ class LivreType extends AbstractType
             ->add('slug', TextType::class, [
                 'required' => false
             ])
+            ->add('thumbnailFile', FileType::class)
             ->add('category', EntityType::class, [
                 'class' => Category::class,
                 'placeholder' => '--- Choisir une catégorie ---',
