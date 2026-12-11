@@ -1,3 +1,13 @@
+framework:
+    cache:
+        pools:
+            cache.livre_pool:
+                tags: true
+                
+
+
+
+
 # yaml-language-server: $schema=../schema.json
 #cache:
     # Unique name of your app: used to compute stable namespaces for cache keys.

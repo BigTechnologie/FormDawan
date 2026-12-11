@@ -7,22 +7,35 @@ use App\Entity\User;
 use App\Form\LivreType;
 use App\Repository\LivreRepository;
 use App\Security\Voter\GenericVoter;
-use App\Security\Voter\LivreVoter;
+//use App\Security\Voter\LivreVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-//use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 #[Route('/admin', name: 'admin.livre.')]
 //#[IsGranted('ROLE_ADMIN')]
 final class LivreController extends AbstractController
 {
+    public function __construct(
+        #[Autowire(service: 'cache.livre_pool')] private TagAwareCacheInterface $cache
+    )
+    {
+        $this->cache = $cache;
+    }
+
     #[Route(name: 'index')]
-    public function index(LivreRepository $repository, Request $request, Security $security): Response
+    public function index(
+        LivreRepository $repository, 
+        Request $request, 
+        Security $security,
+        ): Response
     {
         $user = $security->getUser() ;
         if(!$user instanceof User) {
@@ -30,12 +43,19 @@ final class LivreController extends AbstractController
         }
 
         $page = $request->query->getInt('page', 1);
-
-        $userId = $user->getId();
-
         $canListAll = $security->isGranted(GenericVoter::LIST_ALL);
+        $userId = $canListAll ? 'all' : $user->getId();
 
-        $livres = $repository->paginatelivres($page, $canListAll ? null : $userId);
+        //Construction d'une clé de cache unique par utilisateur/page/droit
+        $cacheKey = sprintf('livres_list_%s_page_%d', $userId, $page);
+
+        $livres = $this->cache->get($cacheKey, function (ItemInterface $item) use ($repository, $page, $canListAll, $user){
+            $item->expiresAfter(60);
+
+            $item->tag('livres_list');
+
+            return $repository->paginatelivres($page, $canListAll ? null : $user->getId());
+        });
 
         return $this->render('admin/livre/index.html.twig', [
             'livres' => $livres,
@@ -77,6 +97,8 @@ final class LivreController extends AbstractController
         if($form->isSubmitted() && $form->isValid()) {
             $em->flush();
 
+            $this->cache->invalidateTags(['livres_list']);
+
             $this->addFlash('success', 'Le livre a bien été modifié');
             return $this->redirectToRoute('admin.livre.index');
         }
@@ -116,4 +138,41 @@ final class LivreController extends AbstractController
         $this->addFlash('success', 'Le livre a bien été supprimé');
         return $this->redirectToRoute('admin.livre.index');
     }
+
+    /*
+
+    #[Route(name: 'index')]
+    public function index(
+        LivreRepository $repository, 
+        Request $request, 
+        Security $security,
+        CacheInterface $cache,
+        ): Response
+    {
+        $user = $security->getUser() ;
+        if(!$user instanceof User) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        $page = $request->query->getInt('page', 1);
+        $canListAll = $security->isGranted(GenericVoter::LIST_ALL);
+        $userId = $canListAll ? 'all' : $user->getId();
+
+        //Construction d'une clé de cache unique par utilisateur/page/droit
+        $cacheKey = sprintf('livres_list_%s_page_%d', $userId, $page);
+
+        $livres = $cache->get($cacheKey, function (ItemInterface $item) use ($repository, $page, $canListAll, $user){
+            $item->expiresAfter(60);
+
+            return $repository->paginatelivres($page, $canListAll ? null : $user->getId());
+        });
+
+        return $this->render('admin/livre/index.html.twig', [
+            'livres' => $livres,
+        ]);
+    }
+
+    */
+
+
 }
